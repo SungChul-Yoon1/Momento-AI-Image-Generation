@@ -1,0 +1,80 @@
+# mmt_cozy LoRA 학습용 장면 리스트 (편지와 무관하게 설계)
+#
+# 한 줄 = 장면 하나. #으로 시작하면 주석. batch_generate.py --scenes 로 넘긴다.
+# 화풍 단어는 쓰지 않는다. 화풍은 프리셋이, 내용은 여기가 담당한다.
+#
+# 구성비
+#   인물 교감 15 / 혼자 일상 10 / 얼굴·상반신 클로즈업 5 / 손 클로즈업 3   → 인물 33 (66%)
+#   배경·풍경 9 / 사물·음식 8                                              → 비인물 17 (34%)
+# 교차 축: 낮 30 · 저녁/밤 20, 계절 고르게, 실내·실외 반반,
+#          인물 샷 크기 클로즈업 8 · 미디엄 12 · 전신/와이드 13
+#
+# 주의
+#   - batch_generate.py는 restyle_prompts의 pair/text 치환을 적용하지 않는다.
+#     그래서 같은 성별 2인 장면은 머리·옷 차이를 문장에 직접 적었다 (쌍둥이 방지).
+#   - 신문·간판·책 표지·휴대폰 화면처럼 가짜 글자가 생기는 소재는 넣지 않았다.
+#   - 생일·크리스마스·연인 장면은 평가용 편지와 겹치지 않게 뺐다.
+#   - "no people" / "out of frame"이 있는 장면에는 cozy_lora의 얼굴·머리 묘사가
+#     붙지 않는다 (batch_generate.py NO_FIGURE_PATTERN). 배경·사물·손 장면에 넣었다.
+
+# ---------- 인물 교감 (15) ----------
+Two young Korean women cooking together in a small apartment kitchen, one with a short bob and a mustard sweater stirring a pot, the other with a long ponytail and a navy apron chopping green onions, steam rising, medium shot, spring late morning
+A Korean grandmother teaching her granddaughter to fold dumplings at a low wooden table, flour on their hands, a tray of finished dumplings between them, medium shot, winter evening
+Three Korean university students, two women and one man, sharing a picnic mat under a large tree, a thermos and fruit containers spread out, the man lying back with a cap over his face, wide shot, early summer afternoon
+A Korean father and his young son flying a kite on a grassy riverbank, the kite high in a clear sky, wide shot, windy spring afternoon
+Two elderly Korean men playing baduk on a stone table in a neighborhood park, one in a grey cap, the other in a brown knitted vest, fallen leaves around their feet, medium shot, autumn afternoon
+A Korean mother brushing her young daughter's hair in front of a frosted window, the daughter sitting cross-legged on the floor, medium shot, winter morning
+Two Korean friends sharing one umbrella while walking down a narrow residential street, one in a yellow raincoat, the other in a dark green jacket, puddles on the ground, full shot, rainy summer evening
+A Korean family of four eating watermelon on a wooden porch, the children's feet dangling over the edge, an electric fan turning beside them, wide shot, hot summer evening
+Two Korean coworkers carrying a large potted plant up a flight of stairs together, one man with glasses and rolled-up sleeves, one woman with a low bun, medium shot, autumn midday
+A Korean grandfather and his grandson fishing side by side on a small wooden pier, a bucket between them, wide shot, misty autumn dawn
+A Korean woman helping her elderly mother put on a knitted scarf at the front door, shoes lined up on the floor, medium shot, winter morning
+Three Korean children building a snowman in an apartment playground, one in a red hat, one in a blue hat, one with a bare head and earmuffs, wide shot, snowy afternoon
+Two Korean high school boys fixing a bicycle chain on the sidewalk, one with a buzz cut squatting with greasy hands, the other with a long fringe holding the bike upright, full shot, spring late afternoon
+An older Korean woman in a floral apron handing a plate of rice cakes over a low wall to a young woman next door, both smiling, medium shot, autumn evening
+Two Korean friends sitting on the edge of a pier dangling their feet over the sea, one in a striped T-shirt, the other in a white linen shirt, seen from behind, wide shot, summer sunset
+
+# ---------- 혼자 일상 (10) ----------
+A young Korean woman riding a bicycle along a quiet riverside path, a small dog running beside her, trees and distant apartment buildings in the background, wide shot, early morning
+A Korean man in his thirties repotting plants on a sunny balcony, soil scattered on a plain cloth, medium shot, spring morning
+An elderly Korean woman spreading red peppers to dry on a mat in a rural courtyard, wide shot, late summer afternoon
+A Korean teenage boy practicing guitar on the edge of his bed, a desk lamp on, plain walls, medium shot, winter night
+A young Korean woman knitting in an armchair by a rainy window, a ball of yarn rolling across the floor, medium shot, autumn evening
+A Korean man walking alone across a snow-covered field toward a small house with one lit window, footprints trailing behind him, extreme wide shot, winter blue hour
+A Korean woman in her forties hanging white sheets in a small yard, the sheets lifted by the wind, full shot, bright summer midday
+A young Korean man dozing on a slow local train, head against the window, golden rice fields passing outside, medium shot, autumn evening
+A Korean girl about ten years old playing with paper animals inside a blanket fort, a small flashlight lighting her face, medium shot, night
+An elderly Korean man sweeping fallen ginkgo leaves in front of his small shop with a blank awning, full shot, late autumn morning
+
+# ---------- 얼굴·상반신 클로즈업 (5) ----------
+Close-up portrait of a young Korean woman blowing on a spoonful of hot soup, steam drifting past her face, winter evening
+Close-up portrait of an elderly Korean man laughing in a knitted cap, soft overcast daylight, autumn
+Upper body portrait of a Korean teenage girl at the seaside holding a straw hat to her head, hair blown by the wind, bright summer noon
+Close-up of a Korean boy about six years old resting his chin on a windowsill and watching the rain outside, spring evening
+Upper body portrait of a Korean woman in her thirties wrapped in a blanket, holding a warm mug with both hands, side light from a window, early morning
+
+# ---------- 손 클로즈업 (3) ----------
+Close-up of a Korean grandmother's hands kneading dough on a floured wooden board, faces out of frame, afternoon light
+Close-up of an adult's hand and a small child's hand planting a seedling together in dark soil, faces out of frame, spring morning
+Close-up of a young Korean woman's hands sewing a button onto a cream cardigan, a small tin of thread beside her, face out of frame, evening lamp light
+
+# ---------- 배경·풍경, 인물 없음 (9) ----------
+A small Korean rural village at the foot of a mountain, terraced rice paddies, smoke rising from one chimney, no people, extreme wide shot, early summer morning
+An empty apartment living room with sunlight stretching across the wooden floor, a low sofa and potted plants, no people, wide shot, spring afternoon
+A quiet seaside fishing village with small boats tied up at the harbor, no people, wide shot, overcast winter morning
+A narrow residential alley lined with potted plants, laundry hanging from a window above, a single streetlight just turned on, no people, spring evening
+A small attic bedroom with a slanted ceiling, a round window and a patchwork quilt on the bed, a bedside lamp on, no people, night
+A road along a stream lined with cherry trees, petals scattered on the path, no people, wide shot, spring afternoon
+A small corner shop with a blank awning glowing at the end of a snowy street, no people, wide shot, winter night
+A wooden hanok veranda overlooking a small garden in heavy rain, no people, medium wide shot, summer afternoon
+An avenue of ginkgo trees covered in yellow leaves, a single empty bench, no people, wide shot, late autumn morning
+
+# ---------- 사물·음식 (8) ----------
+A bowl of steaming doenjang stew with rice and small side dishes on a low wooden table, no people, top-down view, winter evening
+A basket of tangerines beside a folded knitted blanket on a heated floor, no people, close-up, winter night
+A pair of rubber boots and a yellow umbrella drying by a front door, no people, close-up, rainy evening
+Freshly baked bread rolls cooling on a wire rack by an open window, no people, close-up, summer morning
+A bicycle leaning against a stone wall with a basket full of wildflowers, no people, medium close-up, spring afternoon
+A teapot and two small cups on a tray on a sunlit wooden floor, no people, close-up, autumn afternoon
+A bowl of shaved ice with red beans and fruit on a small cafe table, no people, close-up, hot summer afternoon
+A blank sketchbook, colored pencils and a cup of tea on a wooden desk by a dark window, no people, close-up, night
